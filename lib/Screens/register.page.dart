@@ -62,16 +62,43 @@ class _RegisterPageState extends State<RegisterPage> {
   Future<void> _submit() async {
     if (_submitting || !_formKey.currentState!.validate()) return;
 
+    print('🟢 DEBUG: Tentative de création de compte...');
+    print('🟢 DEBUG: Email: ${emailController.text.trim()}');
+    
     setState(() => _submitting = true);
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      print('🟢 DEBUG: Appel à Firebase createUserWithEmailAndPassword...');
+      final userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: emailController.text.trim(),
         password: passwordController.text,
       );
-    } on FirebaseAuthException catch (error) {
+      print('✅ DEBUG: Compte créé avec succès! User: ${userCredential.user?.email}');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authErrorMessage(error.code))),
+        const SnackBar(
+          content: Text('Compte créé avec succès!'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } on FirebaseAuthException catch (error) {
+      print('❌ DEBUG: Erreur Firebase Auth - Code: ${error.code}');
+      print('❌ DEBUG: Message: ${error.message}');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(authErrorMessage(error.code)),
+          backgroundColor: Colors.red,
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    } catch (error) {
+      print('❌ DEBUG: Erreur générale: $error');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Erreur de création de compte. Vérifiez votre configuration Firebase.'),
+          backgroundColor: Colors.red,
+        ),
       );
     } finally {
       if (mounted) setState(() => _submitting = false);

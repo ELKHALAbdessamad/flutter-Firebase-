@@ -45,16 +45,36 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> _submit() async {
     if (_submitting || !_formKey.currentState!.validate()) return;
 
+    print('🔵 DEBUG: Tentative de connexion...');
+    print('🔵 DEBUG: Email: ${emailController.text.trim()}');
+    
     setState(() => _submitting = true);
     try {
-      await FirebaseAuth.instance.signInWithEmailAndPassword(
+      print('🔵 DEBUG: Appel à Firebase signInWithEmailAndPassword...');
+      final userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: emailController.text.trim(),
         password: passwordController.text,
       );
+      print('✅ DEBUG: Connexion réussie! User: ${userCredential.user?.email}');
     } on FirebaseAuthException catch (error) {
+      print('❌ DEBUG: Erreur Firebase Auth - Code: ${error.code}');
+      print('❌ DEBUG: Message: ${error.message}');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(authErrorMessage(error.code))),
+        SnackBar(
+          content: Text(authErrorMessage(error.code)),
+          backgroundColor: Colors.red,
+          duration: const Duration(seconds: 4),
+        ),
+      );
+    } catch (error) {
+      print('❌ DEBUG: Erreur générale: $error');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Erreur de connexion. Vérifiez votre configuration Firebase.'),
+          backgroundColor: Colors.red,
+        ),
       );
     } finally {
       if (mounted) setState(() => _submitting = false);

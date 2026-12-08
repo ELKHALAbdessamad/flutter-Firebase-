@@ -8,8 +8,18 @@ import 'Screens/register.page.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
+  print('🚀 DEBUG: Initialisation de l\'application...');
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  
+  try {
+    print('🚀 DEBUG: Initialisation de Firebase...');
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    print('✅ DEBUG: Firebase initialisé avec succès!');
+    print('✅ DEBUG: Projet: ${DefaultFirebaseOptions.currentPlatform.projectId}');
+  } catch (e) {
+    print('❌ DEBUG: Erreur d\'initialisation Firebase: $e');
+  }
+  
   runApp(MyApp(authState: FirebaseAuth.instance.authStateChanges()));
 }
 
