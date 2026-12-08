@@ -92,13 +92,9 @@ class _LoginPageState extends State<LoginPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ClipOval(
-                child: Image.asset(
-                  'images/profile.jpg',
-                  height: 100,
-                  width: 100,
-                  fit: BoxFit.cover,
-                ),
+              Image.asset(
+                'images/R.png',
+                height: 150,
               ),
 
               const Text(
