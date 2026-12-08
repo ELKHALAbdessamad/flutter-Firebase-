@@ -1,0 +1,26 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Flutter specific
+*.dart text
+*.gradle text
+*.gradle.kts text
+*.kt text
+*.swift text
+*.java text
+*.xml text
+*.yaml text
+*.yml text
+*.json text
+*.md text
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.so binary
+*.jar binary
+*.aar binary
+*.zip binary
